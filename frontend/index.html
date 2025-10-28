@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">SMS</div>
+            <nav>
+                <ul>
+                    <li class="nav-item active" data-section="dashboard">
+                        <i class="fas fa-home"></i> Dashboard
+                    </li>
+                    <li class="nav-item" data-section="students">
+                        <i class="fas fa-user-graduate"></i> Students
+                    </li>
+                    <li class="nav-item" data-section="courses">
+                        <i class="fas fa-book"></i> Courses
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search students or courses...">
+                </div>
+            </header>
+
+            <section id="dashboardSection" class="section active">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="card">
+                        <i class="fas fa-users"></i>
+                        <div class="card-title">Total Students</div>
+                        <div class="card-value">0</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="card-title">Active Courses</div>
+                        <div class="card-value">0</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div class="card-title">Graduates</div>
+                        <div class="card-value">0</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="card-title">Success Rate</div>
+                        <div class="card-value">0%</div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Students</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Course</th>
+                                    <th>Enrollment Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="studentsSection" class="section">
+                <div class="section-header">
+                    <h2>Student Management</h2>
+                    <button class="primary-btn" id="addStudentBtn"><i class="fas fa-plus"></i> Add Student</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Enrollment Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allStudentsTableBody"> 
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="coursesSection" class="section">
+                <div class="section-header">
+                    <h2>Course Management</h2>
+                    <button class="primary-btn" id="addCourseBtn"><i class="fas fa-plus"></i> Add Course</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Duration (Weeks)</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="courseTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Student</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="studentForm">
+                <label for="studentName">Name</label>
+                <input type="text" id="studentName" required>
+
+                <label for="studentEmail">Email</label>
+                <input type="email" id="studentEmail" required>
+
+                <label for="studentCourse">Course</label>
+                <select id="studentCourse" required>
+                    <option value="">Select Course</option>
+                    </select>
+
+                <label for="enrollmentDate">Enrollment Date</label>
+                <input type="date" id="enrollmentDate" required>
+
+                <button type="submit" class="submit-btn primary-btn">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="courseModalTitle">Add New Course</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="courseForm">
+                <label for="courseName">Name</label>
+                <input type="text" id="courseName" required>
+
+                <label for="courseDescription">Description</label>
+                <textarea id="courseDescription" required></textarea>
+
+                <label for="courseDuration">Duration (Weeks)</label>
+                <input type="number" id="courseDuration" required min="1">
+
+                <label for="courseStatus">Status</label>
+                <select id="courseStatus" required>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+
+                <button type="submit" class="submit-btn primary-btn">Save Course</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="deleteConfirmationModal" class="modal">
+        <div class="modal-content small-modal">
+            <div class="modal-header">
+                <h3>Confirm Deletion</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <p>Are you sure you want to delete this item? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="secondary-btn" onclick="closeDeleteModal()">Cancel</button>
+                <button class="delete-btn" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
